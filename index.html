@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELEG103 · Medium-Wave Radio (M1–M4)</title>
+  <meta name="description" content="Complete merged documentation, simulations, measurements, experiments, videos, and interactive radio game for the ELEG103 Medium-Wave Radio project (M1–M4).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable SVG Symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="radio" viewBox="0 0 240 200">
+      <path d="M60 54L40 8M180 54L206 14" stroke="#202A35" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="40" cy="8" r="6" fill="#D47B57" stroke="#202A35" stroke-width="3"/>
+      <circle cx="206" cy="14" r="6" fill="#688A84" stroke="#202A35" stroke-width="3"/>
+      <path d="M62 54Q120 24 178 54" fill="none" stroke="#202A35" stroke-width="5" stroke-linecap="round"/>
+      <rect x="14" y="54" width="212" height="134" rx="36" fill="#D47B57" stroke="#202A35" stroke-width="5"/>
+      <rect x="24" y="64" width="192" height="114" rx="28" fill="none" stroke="#FAF7F0" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <rect x="34" y="78" width="100" height="86" rx="20" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/>
+      <g fill="#B9B5AA">
+        <circle cx="54" cy="96" r="3.5"/><circle cx="72" cy="96" r="3.5"/><circle cx="90" cy="96" r="3.5"/><circle cx="108" cy="96" r="3.5"/>
+        <circle cx="54" cy="114" r="3.5"/><circle cx="72" cy="114" r="3.5"/><circle cx="90" cy="114" r="3.5"/><circle cx="108" cy="114" r="3.5"/>
+        <circle cx="54" cy="132" r="3.5"/><circle cx="72" cy="132" r="3.5"/><circle cx="90" cy="132" r="3.5"/><circle cx="108" cy="132" r="3.5"/>
+        <circle cx="54" cy="150" r="3.5"/><circle cx="72" cy="150" r="3.5"/><circle cx="90" cy="150" r="3.5"/><circle cx="108" cy="150" r="3.5"/>
+      </g>
+      <circle cx="174" cy="104" r="26" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/>
+      <circle cx="174" cy="104" r="14" fill="#688A84" stroke="#202A35" stroke-width="3"/>
+      <path d="M174 104L182 92" stroke="#FAF7F0" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="150" cy="156" r="9" fill="#202A35"/>
+      <circle cx="198" cy="156" r="9" fill="#FAF7F0" stroke="#202A35" stroke-width="3"/>
+      <circle cx="174" cy="156" r="5" fill="#688A84" stroke="#202A35" stroke-width="2"/>
+      <path d="M62 190v6M178 190v6" stroke="#202A35" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="wv" viewBox="0 0 400 24" preserveAspectRatio="none">
+      <path d="M0 12Q25 -4 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Sticky Navigation -->
+<nav aria-label="Primary navigation">
+  <div class="wrap">
+    <a class="logo" href="#home"><svg><use href="#radio"/></svg>MW Radio</a>
+    <ul id="menu">
+      <li><a href="#final-result">Final</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#components">Circuit</a></li>
+      <li><a href="#work">Build</a></li>
+      <li><a href="#experiments">Experiments</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#limitations">Limits</a></li>
+      <li><a href="#game">Game</a></li>
+      <li><a href="#references">PDFs</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark mode" title="Toggle theme">🌙</button>
+      <button id="burger" type="button" aria-label="Open menu" aria-expanded="false">☰ Menu</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 1) HERO / INTRO -->
+<header id="home" class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">ELEG103 · Cairo University · Biomedical Engineering</span>
+      <h1>Tune Into the <em>Science</em> of Radio.</h1>
+      <p class="lead">Wind a coil, pair it with a tuning capacitor, and catch a live station out of thin air. Our complete project documents all four milestones — from the resonant <b>LC tuner &amp; detector (M1)</b> and <b>RF amplifier (M2)</b>, to the <b>LM386 audio stage (M3)</b> and <b>4-LED signal meter (M4)</b>.</p>
+      <div class="chips">
+        <span class="chip">75-turn air-core coil</span>
+        <span class="chip">20–280 pF</span>
+        <span class="chip">Target: 819 kHz</span>
+        <span class="chip">No ferrite core needed</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#about">Explore the project ↓</a>
+        <a class="btn secondary" href="#game">Play: Tune the Radio 🎛️</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="star" style="left:2%;top:0;width:30px;height:30px"><use href="#spark"/></svg>
+      <svg class="star" style="right:0;top:30%;width:22px;height:22px"><use href="#spark"/></svg>
+      <svg class="star" style="left:8%;bottom:6%;width:26px;height:26px"><use href="#spark"/></svg>
+      <svg viewBox="0 0 240 200" style="width:100%;filter:drop-shadow(8px 8px 0 #B9B5AA)"><use href="#radio"/></svg>
+      <svg class="sig" viewBox="0 0 120 30" style="position:absolute;left:62%;top:-4%;width:36%;color:#688A84">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M10 22Q25 4 40 22"/><path d="M30 24Q55 -6 80 24"/><path d="M50 26Q85 -14 118 26"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1) FINAL RESULT (AT TOP — PHOTO + VIDEO PLACEHOLDERS) -->
+<section id="final-result" class="msec tint">
+  <div class="wrap">
+    <span class="eyebrow">Final Showcase</span>
+    <h2>Final Project Result</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Reserved showcase slots for the final assembled radio enclosure photo and complete demo video.</p>
+
+    <div class="final-grid reveal">
+      <!--
+        HOW TO REPLACE THE FINAL PHOTO:
+        Save your photo as: assets/images/final-radio.jpg
+      -->
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="final-radio-photo" src="assets/images/final-radio.jpg" alt="Final assembled radio photo" loading="lazy">
+          <div class="final-fallback" id="finalPhotoFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>Final radio photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/final-radio.jpg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Final Radio Photo</h3>
+          <p>Will display the finished enclosed radio once added to <code>assets/images/final-radio.jpg</code>.</p>
+        </div>
+      </div>
+
+      <!--
+        HOW TO REPLACE THE FINAL VIDEO:
+        Save your video as: assets/videos/final-radio.mp4
+      -->
+      <div class="final-slot">
+        <div class="final-media-box">
+          <video id="final-radio-video" src="assets/videos/final-radio.mp4" controls preload="metadata"></video>
+          <div class="final-fallback" id="finalVideoFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>
+            <strong>Final demo video coming soon</strong>
+            <small>Drop your file at <code>assets/videos/final-radio.mp4</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Final Demo Video</h3>
+          <p>Will play the complete final radio demonstration once added to <code>assets/videos/final-radio.mp4</code>.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal" style="margin-top:20px"><b>Design note on the final build:</b> To prevent electromagnetic noise and coupling with the other boards, the tuning coil is mounted <b>outside and above the radio box</b> (kept away from the internal electronics) rather than inside the enclosure.</p>
+  </div>
+</section>
+
+<!-- 2) ABOUT THE PROJECT -->
+<section id="about" class="msec">
+  <div class="wrap">
+    <span class="eyebrow">The big picture</span>
+    <h2>About the Project</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Four milestones build one medium-wave AM radio. The air-core coil and tuner (<b>M1</b>) pick a station, board 1′ (<b>M2</b>) amplifies and detects it, the LM386 board (<b>M3</b>) drives the 8 Ω speaker, and the signal meter (<b>M4</b>) taps the detector's <b>LEVEL</b> output. Click any block to jump to its details.</p>
+
+    <div class="panel reveal" style="margin-top:26px">
+      <svg class="ov" viewBox="0 0 900 280" style="width:100%;display:block" role="img" aria-label="Block diagram: antenna, M1 tank, M2 RF amplifier and detector, M3 LM386 audio amplifier, speaker; M4 signal meter taps LEVEL">
+        <g fill="none" stroke="#202A35" stroke-width="3.5" stroke-linecap="round">
+          <path d="M158 75H188M338 75H368M548 75H578M728 75H758"/>
+          <path d="M450 112V168" stroke="#D47B57" stroke-dasharray="7 7"/>
+        </g>
+        <g fill="#202A35">
+          <path d="M188 75l-9-6v12zM368 75l-9-6v12zM578 75l-9-6v12zM758 75l-9-6v12z"/>
+        </g>
+        <path d="M450 170l-6-10h12z" fill="#D47B57"/>
+        <g text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">
+          <g><rect x="8" y="40" width="150" height="70" rx="20" fill="#FAF7F0" stroke="#202A35" stroke-width="3.5"/><text x="83" y="70">Antenna</text><text x="83" y="92" font-size="12" font-weight="400">air-core coil</text></g>
+          <a href="#components"><rect x="188" y="40" width="150" height="70" rx="20" fill="#688A84" stroke="#202A35" stroke-width="3.5"/><text x="263" y="70" fill="#FAF7F0">M1 · Tank</text><text x="263" y="92" font-size="12" font-weight="400" fill="#FAF7F0">L + 20–280 pF</text></a>
+          <a href="#m2-card"><rect x="368" y="40" width="180" height="70" rx="20" fill="#D47B57" stroke="#202A35" stroke-width="3.5"/><text x="458" y="66">M2 · RF Amp &amp;</text><text x="458" y="86">Detector</text></a>
+          <a href="#m3-card"><rect x="578" y="40" width="150" height="70" rx="20" fill="#688A84" stroke="#202A35" stroke-width="3.5"/><text x="653" y="66" fill="#FAF7F0">M3 · LM386</text><text x="653" y="86" font-size="12" font-weight="400" fill="#FAF7F0">audio amp, gain 200</text></a>
+          <g><rect x="758" y="40" width="134" height="70" rx="20" fill="#FAF7F0" stroke="#202A35" stroke-width="3.5"/><text x="825" y="70">Speaker</text><text x="825" y="92" font-size="12" font-weight="400">8 Ω</text></g>
+          <text x="500" y="146" font-size="13" fill="#D47B57" text-anchor="start">LEVEL (detector DC)</text>
+          <a href="#m4-card"><rect x="350" y="172" width="200" height="86" rx="20" fill="#FAF7F0" stroke="#D47B57" stroke-width="4"/><text x="450" y="203">M4 · Signal Meter</text>
+            <g stroke="#202A35" stroke-width="2.5">
+              <circle cx="400" cy="233" r="9" fill="#D47B57"/><circle cx="430" cy="233" r="9" fill="#D47B57"/><circle cx="460" cy="233" r="9" fill="#B9B5AA"/><circle cx="490" cy="233" r="9" fill="#B9B5AA"/>
+            </g>
+          </a>
+        </g>
+      </svg>
+      <div class="chips" style="justify-content:center;margin-bottom:0">
+        <span class="chip">M1 Tuner + detector</span>
+        <span class="chip">M2 RF gain (3 AA · 4.5 V)</span>
+        <span class="chip">M3 Audio (4 AA · 6 V)</span>
+        <span class="chip">M4 Meter (6 V from audio board)</span>
+      </div>
+    </div>
+
+    <div class="concept-box reveal">
+      <div class="card">
+        <h3>Planned Enclosure &amp; 3D Radio Concept</h3>
+        <p>Before assembling the final housing, we drafted a 3D concept showing how the internal boards fit together cleanly inside a vintage-style enclosure:</p>
+        <ul style="margin:10px 0 0;padding-left:20px">
+          <li><b>Left side:</b> 8 Ω speaker behind horizontal grille slats, above the LM386 audio board.</li>
+          <li><b>Center &amp; top:</b> Battery holders supplying independent power rails to Board 1′ and the audio board.</li>
+          <li><b>Right side:</b> Circular M4 4-LED signal meter dial, Board 1′, air-core tuning coil, OFF/ON switch, tuning knob, and volume knob.</li>
+          <li><b>Top:</b> External telescoping antenna for improved indoor reception.</li>
+        </ul>
+      </div>
+      <figure class="concept-img" data-lightbox data-cap="3D concept design of the final radio enclosure showing speaker, audio board, batteries, M4 meter, board 1', coil, knobs, and antenna.">
+        <img src="assets/images/design for the radio.jpeg" alt="3D radio enclosure concept design with labeled internal components" loading="lazy">
+        <figcaption>Planned Radio Enclosure Concept (click to enlarge)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3) COMPONENTS & CIRCUIT -->
+<section id="components" class="msec">
+  <div class="wrap">
+    <span class="eyebrow">Parts bin &amp; theory</span>
+    <h2>Components &amp; Circuit</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Six small parts form the M1 radio front end, followed by the M2 RF amplifier, M3 LM386 audio amplifier, and M4 LM358/LM339 signal meter.</p><br>
+
+    <div class="grid reveal" id="compGrid"></div>
+    <p class="note">Values are the nominal ones from the experiment. Real parts have tolerance, and a hand-wound coil's inductance depends on how it is actually wound — so always compare calculations with your measurements.</p>
+
+    <div class="two reveal" style="margin-top:28px">
+      <div class="card">
+        <h3>1 · The Tank Circuit (M1)</h3>
+        <p>The coil (L) and tuning capacitor (C) form a parallel LC circuit. Energy sloshes between the two at one natural frequency; signals near it are strongly selected while others are rejected. Turning the capacitor changes C, which moves the station.</p>
+        <span class="formula">f₀ = 1 / (2π√(LC))</span>
+      </div>
+      <div class="card">
+        <h3>2 · The Peak Detector (M1 &amp; M2)</h3>
+        <p>The diode lets current through only on positive peaks, charging the capacitor up to the peak. The resistor lets it discharge slowly, so the output follows the signal's <b>envelope</b> — the shape that carries the sound.</p>
+        <span class="formula">τ = R·C</span>
+      </div>
+    </div>
+
+    <div class="flow reveal">
+      <div class="node">📡 Radio Signal<small>antenna / source</small></div><span class="arrow">➜</span>
+      <div class="node">🎛️ Tuned Circuit<small>coil + capacitor</small></div><span class="arrow">➜</span>
+      <div class="node">🔺 Detector<small>diode + RC</small></div><span class="arrow">➜</span>
+      <div class="node">🔊 Output<small>audio &amp; meter</small></div>
+    </div>
+
+    <!-- M2, M3, M4 Architecture Cards -->
+    <div class="grid reveal" style="margin-top:38px">
+      <article class="card" id="m2-card">
+        <span class="eyebrow">Milestone 2 · LAB3 Part B</span>
+        <h3>RF Amplifier (Board 1′)</h3>
+        <p>A <b>6-turn link coil</b> wound over M1's coil takes the station off the tank; a <b>1 kΩ pot</b> sets how much reaches Q1. Two common-emitter <b>2N3904</b> stages (R<sub>C</sub> = 2 kΩ, R<sub>F</sub> = 100 kΩ) amplify the RF before a <b>1N4148</b> detector with 15 kΩ and 3.3 nF.</p>
+        <p><span class="pill">IN</span><span class="pill">OUT (1 µF)</span><span class="pill">LEVEL</span><span class="pill">V+ (1N5819)</span><span class="pill">GND</span></p>
+        <p style="font-size:0.9rem"><b>Bias formulas:</b> I<sub>E</sub> = (V<sub>R</sub> − V<sub>BE</sub>)/(R<sub>C</sub> + R<sub>F</sub>/(β+1)), V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>·I<sub>B</sub>.</p>
+        <p style="font-size:0.88rem;color:var(--muted)"><b>Test points:</b> TP1 tank top · TP2 Q2 collector · TP3 detector output = LEVEL. Keep ≥ 10 rows between Q1's base and Q2's collector, and board ≥ 15 cm from the coil.</p>
+      </article>
+
+      <article class="card" id="m3-card">
+        <span class="eyebrow">Milestone 3 · LAB4 Part B</span>
+        <h3>LM386 Audio Amplifier</h3>
+        <p>Moves Board 1′ to a dot board (unchanged) and adds an <b>LM386</b> audio board with gain set to <b>200 (46 dB)</b> by a 10 µF capacitor across pins 1 and 8. A 10 kΩ + 2.2 nF input filter and a <b>100 µH RF choke</b> with 47 Ω + 47 nF at the output keep RF off the 8 Ω speaker leads.</p>
+        <div class="tw" style="margin:10px 0 0">
+          <table class="tbl" style="min-width:0;font-size:0.82rem">
+            <thead><tr><th>Pin</th><th>Role</th><th>Pin</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>gain</td><td>8</td><td>gain</td></tr>
+              <tr><td>2</td><td>− input</td><td>7</td><td>bypass (10 µF → GND)</td></tr>
+              <tr><td>3</td><td>+ input</td><td>6</td><td>supply (4 AA +)</td></tr>
+              <tr><td>4</td><td>GND</td><td>5</td><td>output</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" id="m4-card">
+        <span class="eyebrow">Milestone 4 · LAB5 Part B</span>
+        <h3>Signal Meter (LM358 + LM339)</h3>
+        <p>Smooths <b>LEVEL</b> with <b>100 kΩ + 1 µF (0.1 s)</b>, then an <b>LM358</b> amplifies it above a zero derived from a <b>red LED's drop</b> (so battery aging doesn't drift the zero):</p>
+        <span class="formula">v<sub>M</sub> = 11·LEVEL − 10·V<sub>Z</sub></span>
+        <p style="font-size:0.9rem">Four <b>LM339</b> comparators compare v<sub>M</sub> against the ladder (68k · 39k · 22k · 10k · 10k from 6 V): <b>T1–T4 = 0.40, 0.81, 1.69, 3.26 V</b>.</p>
+      </article>
+    </div>
+
+    <!-- Interactive Calculators & Circuit Simulators (ALWAYS VISIBLE) -->
+    <div id="simulators" style="margin-top:46px">
+      <span class="eyebrow">Interactive lab</span>
+      <h3 class="hs" style="margin-top:4px;font-size:1.8rem">Calculators &amp; Circuit Simulators</h3>
+      <p class="lead">All original interactive simulators from our index files — live and ready to experiment with right here.</p><br>
+
+      <div class="panel reveal">
+        <h3>M1 Coil &amp; Tank Calculator <span class="tag">Wheeler's formula</span></h3>
+        <p style="margin:0"><b>L(µH) = N²d² / (18d + 40ℓ)</b> with d and ℓ in <i>inches</i> (converted from cm).</p>
+        <div class="mini">
+          <div><label for="N">Turns N</label><input id="N" type="number" value="75" min="1"></div>
+          <div><label for="D">Coil diameter d (cm)</label><input id="D" type="number" value="5" step="0.1" min="0.1"></div>
+          <div><label for="Ln">Winding length ℓ (cm)</label><input id="Ln" type="number" value="6" step="0.1" min="0.1"></div>
+        </div>
+        <p class="note" style="margin-bottom:0">⚠️ d = 5 cm and ℓ = 6 cm are placeholder example values. Replace them with your coil's measured dimensions.</p>
+        <div class="read" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+          <div><b id="Lout">–</b><span>Inductance L (µH)</span></div>
+          <div><b id="C819">–</b><span>C needed for 819 kHz (pF)</span></div>
+          <div><b id="fmin">–</b><span>Lowest f₀ (at 280 pF)</span></div>
+          <div><b id="fmax">–</b><span>Highest f₀ (at 20 pF)</span></div>
+        </div>
+        <div class="out" id="c819msg"></div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Simulation 1 · M1 Radio Frequency Tuner <span class="tag">ideal LC</span></h3>
+        <div class="sim">
+          <div><svg id="dial" viewBox="0 0 300 190" style="width:100%" aria-label="Radio frequency dial"></svg></div>
+          <div>
+            <label for="cap">Capacitance C: <b id="capv"></b></label>
+            <input id="cap" type="range" min="20" max="280" step="1" value="150">
+            <div class="read">
+              <div><b id="cv">–</b><span>C (pF)</span></div>
+              <div><b id="fv">–</b><span>f₀ (kHz)</span></div>
+            </div>
+            <div class="out" id="tuneMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Simulation 2 · M1 Peak Detector <span class="tag">simplified model</span></h3>
+        <p style="margin:0">Carrier 819 kHz into a diode, R = 15 kΩ, C = 3.3 nF (τ = RC ≈ 49.5 µs).</p>
+        <div class="sim">
+          <div>
+            <canvas id="cv2" width="640" height="320"></canvas>
+            <div class="legend"><span><i style="background:#688A84"></i>Input</span><span><i style="background:#D47B57"></i>Detector output</span></div>
+          </div>
+          <div>
+            <label for="amp">Input amplitude: <b id="ampv"></b></label>
+            <input id="amp" type="range" min="0.2" max="5" step="0.1" value="2">
+            <label for="vd">Assumed diode drop: <b id="vdv"></b></label>
+            <input id="vd" type="range" min="0" max="0.7" step="0.05" value="0.2">
+            <div class="out" id="detMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>M2 Bias &amp; Gain Calculator <span class="tag">ideal model</span></h3>
+        <p style="margin:0">Per stage, with V<sub>BE</sub> = 0.7 V and V<sub>T</sub> = 25 mV (rail 3.9 V = 4.5 V − 0.15 V diode − ≈0.45 V across 220 Ω).</p>
+        <div class="mini four">
+          <div><label for="m2VR">V<sub>R</sub> (V)</label><input id="m2VR" type="number" value="3.9" step="0.05" min="0.8"></div>
+          <div><label for="m2RC">R<sub>C</sub> (kΩ)</label><input id="m2RC" type="number" value="2" step="0.1" min="0.1"></div>
+          <div><label for="m2RF">R<sub>F</sub> (kΩ)</label><input id="m2RF" type="number" value="100" step="1" min="1"></div>
+          <div><label for="m2B">β</label><input id="m2B" type="number" value="100" step="10" min="10"></div>
+        </div>
+        <div class="read" style="grid-template-columns:repeat(3,1fr)">
+          <div><b id="o_ie">–</b><span>I<sub>E</sub> (mA)</span></div>
+          <div><b id="o_ic">–</b><span>I<sub>C</sub> (mA)</span></div>
+          <div><b id="o_vc">–</b><span>V<sub>C</sub> (V)</span></div>
+          <div><b id="o_gm">–</b><span>g<sub>m</sub> (mS)</span></div>
+          <div><b id="o_av">–</b><span>Gain ceiling</span></div>
+          <div><b id="o_ok">–</b><span>Region</span></div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>M4 Interactive Signal Meter Simulator <span class="tag">ideal model</span></h3>
+        <div class="sim">
+          <div>
+            <label for="mLevel">LEVEL: <b id="mLevelv"></b></label>
+            <input id="mLevel" type="range" min="0.9" max="1.7" step="0.001" value="1.06">
+            <label for="mZero">Zero trimmer V<sub>Z</sub>: <b id="mZerov"></b></label>
+            <input id="mZero" type="range" min="0.8491" max="1.4151" step="0.0005" value="1.146">
+            <label for="mStr">Station strength (peak rise): <b id="mStrv"></b></label>
+            <input id="mStr" type="range" min="0" max="400" step="5" value="300">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn sm" id="mSweep" type="button">▶ Tune across a station</button>
+              <button class="btn sm secondary" id="mAuto" type="button">Auto-zero (v<sub>M</sub> = 0.2 V)</button>
+            </div>
+          </div>
+          <div>
+            <div class="read">
+              <div><b id="mVm">–</b><span>v<sub>M</sub> (V)</span></div>
+              <div><b id="mCnt">–</b><span>LEDs lit</span></div>
+            </div>
+            <div class="scale" id="mScale"><div class="fill" id="mFill"></div></div>
+            <div class="leds" id="mLeds"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal" style="margin-bottom:0">
+        <h3>The 3-Board Interconnect <span class="tag">click a board or wire</span></h3>
+        <svg id="ic" viewBox="0 0 720 290" style="width:100%;display:block" role="img" aria-label="Interconnect of board 1 prime, audio board, and signal meter">
+          <g data-info="Board 1′ runs on its own 3 AA cells (4.5 V). It supplies sound at OUT and the detector's DC at LEVEL. Its V+ joins nothing."><rect class="bx" x="20" y="40" width="190" height="170" rx="22" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><text x="115" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">Board 1′ · 3 AA = 4.5 V</text></g>
+          <g data-info="The audio board runs on 4 AA cells (6 V). Its header V+ is linked to its cells and powers the signal meter. Its IN and LEVEL stay unconnected."><rect class="bx" x="265" y="40" width="190" height="170" rx="22" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">Audio Board · 4 AA = 6 V</text></g>
+          <g data-info="The signal meter (M4) takes LEVEL and GND from board 1′ and V+ (6 V) from the audio board. Its IN and OUT stay unconnected."><rect class="bx" x="510" y="40" width="190" height="170" rx="22" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><text x="605" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">Signal Meter · 6 V</text></g>
+          <g font-size="13" font-weight="600" fill="#202A35">
+            <text x="190" y="84" text-anchor="end">IN</text><text x="190" y="104" text-anchor="end">OUT</text><text x="190" y="124" text-anchor="end">LEVEL</text><text x="190" y="144" text-anchor="end">V+</text><text x="190" y="164" text-anchor="end">GND</text>
+            <text x="285" y="104">OUT</text><text x="285" y="164">GND</text><text x="435" y="144" text-anchor="end">V+</text><text x="285" y="84" fill="#B9B5AA">IN</text><text x="285" y="124" fill="#B9B5AA">LEVEL</text>
+            <text x="530" y="124">LEVEL</text><text x="530" y="144">V+</text><text x="530" y="164">GND</text><text x="530" y="84" fill="#B9B5AA">IN</text><text x="530" y="104" fill="#B9B5AA">OUT</text>
+          </g>
+          <g data-info="M3 jumper: board 1′ OUT to the audio board's OUT (the detected sound)."><path class="w" d="M210 100H265" stroke="#688A84" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+          <g data-info="GND is common to all three boards."><path class="w" d="M210 160H265" stroke="#202A35" stroke-width="4.5" fill="none" stroke-linecap="round"/><path class="w" d="M210 160H238V240H490V160H510" stroke="#202A35" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g data-info="M4 jumper: board 1′ LEVEL to the meter's LEVEL (the detector's DC, resting near 1.06 V)."><path class="w" d="M210 120H235V16H490V120H510" stroke="#D47B57" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g data-info="The meter's V+ comes from the audio board's header V+ (6 V from its four cells)."><path class="w" d="M455 140H510" stroke="#D47B57" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+          <g data-info="WARNING: board 1′'s V+ is never jumpered to anything. It would tie its three cells to the audio board's four."><circle cx="210" cy="140" r="11" fill="#D47B57" stroke="#202A35" stroke-width="3"/><path d="M205 135l10 10M215 135l-10 10" stroke="#202A35" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+        <div class="warnb">⚠ Board 1′'s V+ must <b>never</b> be jumpered to the other boards: it would tie its three cells (4.5 V) to four (6 V).</div>
+        <div class="out" id="icInfo">Click a board or a wire to see what it does.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4) BUILD PROCESS (IMAGES + CHECKLISTS) -->
+<section id="work" class="msec tint">
+  <div class="wrap">
+    <span class="eyebrow">Lab notebook</span>
+    <h2>Build Process</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">From our first ESP32 check and homemade coils to salvaging old radio coils, building the XR2206 function generator, and soldering the final M3 &amp; M4 boards. Click any photo to enlarge.</p><br>
+
+    <div class="tl" id="timeline"></div>
+
+    <h3 class="hs">Milestone 2 · Board 1′ Photos (Breadboard &amp; Dot Board)</h3>
+    <div class="board-showcase reveal">
+      <!--
+        HOW TO ADD YOUR M2 PHOTOS:
+        1) Save breadboard photo as: assets/images/m2-breadboard.jpg
+        2) Save dot board photo (without GND & voltage wires) as: assets/images/m2-dotboard.jpg
+      -->
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="m2-breadboard-photo" src="assets/images/m2-breadboard.jpg" alt="M2 Board 1' built on a breadboard" loading="lazy" data-lightbox data-cap="Milestone 2: Board 1' RF amplifier assembled on the breadboard.">
+          <div class="final-fallback" id="m2BreadboardFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>M2 breadboard photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/m2-breadboard.jpg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>M2 · Board 1′ on Breadboard</h3>
+          <p>First assembly of the two-stage 2N3904 RF amplifier and detector on the breadboard.</p>
+        </div>
+      </div>
+
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="m2-dotboard-photo" src="assets/images/m2-dotboard.jpg" alt="M2 Board 1' on a dot board without GND and voltage wires" loading="lazy" data-lightbox data-cap="Milestone 2: Board 1' placed on a dot board (without the GND and voltage wires).">
+          <div class="final-fallback" id="m2DotboardFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>M2 dot board photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/m2-dotboard.jpg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>M2 · Board 1′ on Dot Board</h3>
+          <p>Dot board version shown before adding the GND and voltage supply wires.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hs">Component Choice: Small Trimmer Potentiometer &amp; Portable Function Generator</h3>
+    <div class="board-showcase reveal">
+      <!--
+        HOW TO ADD YOUR POTENTIOMETER PHOTOS:
+        1) Save small trimmer photo as: assets/images/small-pot.jpg
+        2) Save large potentiometer photo (for comparison) as: assets/images/big-pot.jpg
+      -->
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="small-pot-photo" src="assets/images/small-pot.jpg" alt="Small trimmer potentiometer used for accurate tuning" loading="lazy" data-lightbox data-cap="Small trimmer potentiometer: more accurate adjustment, though it requires a screwdriver to turn.">
+          <div class="final-fallback" id="smallPotFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>Small trimmer photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/small-pot.jpg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Small Trimmer Potentiometer (Used)</h3>
+          <p>More accurate and compact than a large potentiometer. Small trade-off: it requires a <b>screwdriver</b> to adjust precisely.</p>
+        </div>
+      </div>
+
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="big-pot-photo" src="assets/images/big-pot.jpg" alt="Large standard potentiometer for comparison" loading="lazy" data-lightbox data-cap="Standard large potentiometer: easier to turn by hand, but less compact and less fine-grained than the small trimmer we used.">
+          <div class="final-fallback" id="bigPotFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>Large potentiometer photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/big-pot.jpg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Large Potentiometer (Comparison)</h3>
+          <p>Easier to turn by hand without a tool, but takes more space and offers coarser adjustment compared to the small trimmer.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hs">Portable XR2206 vs. Small Function Generator (Arduino-Style)</h3>
+    <div class="board-showcase reveal">
+      <figure class="photo-card">
+        <img src="assets/images/XR2206_1.jpeg" alt="Small portable XR2206 function generator" loading="lazy" data-lightbox data-cap="Our compact homemade XR2206 function generator — used for quick portable tests instead of the lab bench device.">
+        <figcaption>
+          <strong>Small Portable XR2206 Generator (Ours)</strong>
+          <span>Compact signal generator we built and sometimes used instead of the large bench device in the lab.</span>
+        </figcaption>
+      </figure>
+
+      <!--
+        HOW TO ADD THE SMALL ARDUINO-STYLE FUNCTION GENERATOR PHOTO:
+        Save your photo as: assets/images/small-func-gen.jpeg
+      -->
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="small-func-gen-photo" src="assets/images/small-func-gen.jpeg" alt="Small Arduino-style function generator module" loading="lazy" data-lightbox data-cap="Small Arduino-style function generator module used sometimes instead of the lab bench device.">
+          <div class="final-fallback" id="smallFuncGenFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>Function generator photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/small-func-gen.jpeg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Small Function Generator (Arduino-Style)</h3>
+          <p>Compact microcontroller-style function generator module we sometimes used instead of the lab bench device.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hs">Soldered Milestone Boards (M3 &amp; M4)</h3>
+    <div class="board-showcase reveal">
+      <figure class="photo-card">
+        <img src="assets/images/milestone3.jpeg" alt="Soldered LM386 audio amplifier board on a 7 by 9 cm dot board" loading="lazy" data-lightbox data-cap="Milestone 3: Soldered LM386 audio amplifier board built on a 7×9 cm dot board with gain/volume potentiometer, decoupling capacitors, and 5-pin header.">
+        <figcaption>
+          <strong>M3 · LM386 Audio Amplifier Board</strong>
+          <span>Soldered on a 7×9 cm dot board with decoupling capacitors, trimmer, and output header.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/images/milestone4.jpeg" alt="Soldered LM358 and LM339 four-LED signal meter board on a 7 by 9 cm dot board" loading="lazy" data-lightbox data-cap="Milestone 4: Soldered LM358/LM339 signal meter board with 4 indicator LEDs (red, blue, green, yellow), resistor ladder, zero trimmer, and 5-pin header.">
+        <figcaption>
+          <strong>M4 · LM358 / LM339 Signal Meter Board</strong>
+          <span>Soldered 4-LED bar indicator with resistor ladder, zero trimmer, and header connections.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <details class="milestone-extra reveal">
+      <summary>✅ Open M1–M4 Build Checklists &amp; Troubleshooting Log (saved in browser)</summary>
+      <h3 class="hs" style="margin-top:8px">M1 · Step-by-Step Progress <span class="tag" id="pc">0 / 8</span></h3>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="steps" id="stepList"></div>
+
+      <h3 class="hs">M2 · RF Amplifier Checklist</h3>
+      <div id="ck-m2"></div>
+      <h3 class="hs">M3 · Soldering &amp; Audio Checklist</h3>
+      <div id="ck-m3"></div>
+      <h3 class="hs">M4 · Signal Meter Checklist</h3>
+      <div id="ck-m4"></div>
+
+      <h3 class="hs">Challenges &amp; How We Solved Them</h3>
+      <div class="chg" id="ch-all"></div>
+    </details>
+  </div>
+</section>
+
+<!-- 5) EXPERIMENTS: TESTING WITHOUT ANTENNA (ESP) -->
+<section id="experiments" class="msec">
+  <div class="wrap">
+    <span class="eyebrow">Extra experiments</span>
+    <h2>Experiments: Testing Without Antenna (ESP)</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Alongside the standard antenna-coupled radio tests, we ran experiments during <b>M2</b> and <b>M3</b> to explore whether our radio setup could receive or detect a signal <b>without an external antenna</b>, using an ESP32-based test setup.</p>
+
+    <div class="exp-grid reveal">
+      <article class="card">
+        <span class="exp-status">M2 Experiment · Without Antenna (ESP)</span>
+        <h3>M2 · ESP-Based No-Antenna Test</h3>
+        <p><b>What was tested:</b> Whether the M2 RF amplifier (Board 1′) and tuned LC stage could pick up a signal without a dedicated antenna connected, using the ESP32-based setup introduced in <a class="inline-link" href="#work">Stage 01</a>.</p>
+        <p><b>Setup:</b> Board 1′ powered from its 3 AA supply (4.5 V) and coupled to the LC tank with no external antenna wire, testing signal response around the ESP32 bench setup.</p>
+        <p><b>Observation &amp; Outcome:</b> Result: to be added (quantitative voltage and range measurements were not recorded in the uploaded lab files).</p>
+      </article>
+
+      <article class="card">
+        <span class="exp-status">M3 Experiment · Without Antenna (ESP)</span>
+        <h3>M3 · Audio Stage No-Antenna Test</h3>
+        <p><b>What was tested:</b> Whether the combined soldered Board 1′ and LM386 audio amplifier (M3) could produce audible output without an external antenna, using the ESP-based test arrangement.</p>
+        <p><b>Setup:</b> Soldered M2 and M3 boards linked via OUT → OUT and GND → GND with independent battery packs (4.5 V + 6 V), monitored on the 8 Ω speaker with no external antenna attached.</p>
+        <p><b>Observation &amp; Outcome:</b> Result: to be added (final audio observation and exact signal strength numbers to be filled in after final bench verification).</p>
+      </article>
+    </div>
+
+    <div class="note reveal">
+      <b>Related media:</b> See the ESP32 board-check photos in <a class="inline-link" href="#work">Build Process → Stage 01</a> (<code>esp_1.jpeg</code> – <code>esp_4.jpeg</code>) and the live reception demos in <a class="inline-link" href="#results">Results &amp; Video Demos</a> below.
+    </div>
+  </div>
+</section>
+
+<!-- 6) RESULTS & MEASUREMENTS -->
+<section id="results" class="msec alt">
+  <div class="wrap">
+    <span class="eyebrow">Real hardware demos &amp; data</span>
+    <h2>Results &amp; Measurements</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Watch real AM radio reception captured on our hardware, and review our measured lab tables.</p>
+
+    <h3 class="hs" style="color:var(--alt-text)">Some of Our Effort — The Sound We Heard, الحمد لله 🎙️</h3>
+    <p class="lead" style="margin-top:-6px;margin-bottom:20px">After winding, testing, soldering, and tuning, these videos capture real AM stations we actually received on our hardware — proof of our effort, <b>الحمد لله</b>.</p>
+    <div class="vids reveal" id="vidGrid">
+      <article class="vid" id="vid-quran">
+        <div class="screen">
+          <video controls preload="metadata">
+            <source src="assets/videos/Holy Quran Radio.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <h3>Holy Quran Radio — Live Sound!</h3>
+          <p>Some of our effort paying off: hearing Holy Quran Radio clearly on our radio, الحمد لله.</p>
+        </div>
+      </article>
+
+      <article class="vid" id="vid-adhan1">
+        <div class="screen">
+          <video controls preload="metadata">
+            <source src="assets/videos/Adhan Al-Ishaa.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <h3>Adhan Al-Ishaa (Take 1)</h3>
+          <p>Hearing the evening Adhan through our own built circuit — الحمد لله for this result.</p>
+        </div>
+      </article>
+
+      <article class="vid" id="vid-adhan2">
+        <div class="screen">
+          <video controls preload="metadata">
+            <source src="assets/videos/Adhan Al-Ishaa2.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <h3>Adhan Al-Ishaa (Take 2)</h3>
+          <p>Second recording capturing the real sound we heard from our speaker output.</p>
+        </div>
+      </article>
+
+      <article class="vid" id="vid-other">
+        <div class="screen">
+          <video controls preload="metadata">
+            <source src="assets/videos/another channel.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <h3>Another AM Channel Received</h3>
+          <p>Tuning across the band to hear a second real broadcast — part of our effort, الحمد لله.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="hs" style="color:var(--alt-text);margin-top:46px">Lab Measurements &amp; Data Tables</h3>
+    <div id="tablesHost" style="color:var(--text)"></div>
+  </div>
+</section>
+
+<!-- 7) LIMITATIONS & FUTURE IMPROVEMENTS -->
+<section id="limitations" class="msec tint">
+  <div class="wrap">
+    <span class="eyebrow">Honest reflection</span>
+    <h2>Limitations &amp; Future Improvements</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Every real engineering build has trade-offs. Here is what worked well, what limited our tests, and how we plan to refine the design next.</p>
+
+    <div class="limit-grid reveal">
+      <article class="card limit-card">
+        <span class="kind lim">Limitation</span>
+        <div class="limit-icon">🏢</div>
+        <h3>Indoor Reception Challenges</h3>
+        <p>Reception is not always guaranteed inside the college building. Thick walls, reinforced concrete/steel structure, and indoor electronic interference attenuate medium-wave AM signals, so tuning near a window or outdoors gives much stronger results.</p>
+      </article>
+
+      <article class="card limit-card">
+        <span class="kind lim">Design Trade-off</span>
+        <div class="limit-icon">📦</div>
+        <h3>External Coil Placement (Noise Prevention)</h3>
+        <p>We could <b>not</b> place the coil inside the radio box because its proximity caused noise and interference with the other boards. Instead, we mounted it <b>up and away from the internal boards</b> outside the enclosure, which kept the audio much cleaner.</p>
+      </article>
+
+      <article class="card limit-card">
+        <span class="kind adv">Trade-off</span>
+        <div class="limit-icon">🪛</div>
+        <h3>Small Trimmer Potentiometer</h3>
+        <p>Using a small trimmer potentiometer instead of a large one gave us <b>better accuracy and saved space</b>. The small downside is that it requires a <b>screwdriver</b> to adjust instead of turning a knob directly by hand.</p>
+      </article>
+
+      <article class="card limit-card">
+        <span class="kind adv">Advantage</span>
+        <div class="limit-icon">🌀</div>
+        <h3>No Ferrite Core Needed (Air-Core Coil)</h3>
+        <p>Unlike our teammates' designs, our design did <b>NOT</b> need a ferrite core. We used a regular air-core coil instead, which simplified construction, avoided sourcing specialized ferrite rods, and reduced overall build cost.</p>
+      </article>
+
+      <article class="card limit-card">
+        <span class="kind lim">Experiment</span>
+        <div class="limit-icon">📡</div>
+        <h3>Testing Without an Antenna (ESP)</h3>
+        <p>We tested reception without an external antenna in <b>M2</b> and <b>M3</b> using an ESP32-based setup. See the <a class="inline-link" href="#experiments">Experiments section</a> for full setup details and notes.</p>
+      </article>
+
+      <article class="card limit-card">
+        <span class="kind fut">Future Work</span>
+        <div class="limit-icon">🧩</div>
+        <h3>Custom PCB Refinement</h3>
+        <p>We also tried a custom PCB version of the circuit, but its layout and routing still need tuning and refinement. Once optimized, it will save significant space and make the radio much smaller and neater than the current hand-wired dot-board build.</p>
+        <div class="limit-thumb" data-lightbox data-cap="Custom green PCB prototype attempt for Board 1' (RF amplifier &amp; detector). Layout optimization is planned as future work.">
+          <img src="assets/images/trying to make pcb.jpeg" alt="Custom green PCB prototype attempt for the radio circuit" loading="lazy">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8) INTERACTIVE RADIO GAME: TUNE THE RADIO -->
+<section id="game" class="msec">
+  <div class="wrap">
+    <span class="eyebrow">Interactive mini-game</span>
+    <h2>Tune the Radio</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Rotate the tuning knob (drag with mouse/touch or use the slider) to vary capacitance C and lock onto all <b>4 hidden AM stations</b>. Static fades away and our <b>real recorded radio audio</b> plays clearly when you tune to the right channel!</p>
+    <div class="warnb" role="alert">⚠️ <b>Important Note:</b> The frequency numbers shown in this game are simulated for learning only — the sound playing here does <b>not</b> represent the real station's broadcast frequency on a real radio.</div>
+
+    <div class="game-layout reveal">
+      <div class="game-panel">
+        <div class="game-hud">
+          <div class="hud-stat">Found: <b id="gFound">0 / 4</b></div>
+          <div class="hud-stat">Time: <b id="gTime">0.0 s</b></div>
+          <div class="hud-stat">Score: <b id="gScore">0</b></div>
+          <button type="button" class="btn sm secondary" id="gMute" aria-pressed="false">🔊 Audio On</button>
+          <button type="button" class="btn sm" id="gReset">↻ Play again</button>
+        </div>
+
+        <div class="tuner-stage">
+          <div class="knob-wrap">
+            <div class="knob" id="gKnob" role="slider" tabindex="0" aria-label="Tuning capacitor knob" aria-valuemin="20" aria-valuemax="280" aria-valuenow="150">
+              <div class="knob-pointer"></div>
+              <div class="knob-center" id="gCapLbl">150 pF</div>
+            </div>
+            <small style="color:var(--muted);font-weight:700">Drag knob to tune</small>
+          </div>
+
+          <div>
+            <div class="freq-readout">
+              <div class="freq-val" id="gFreq">– kHz</div>
+              <div class="station-banner" id="gBanner">Turn the knob to find a hidden station…</div>
+            </div>
+
+            <label for="gSlider" style="margin-top:4px">Variable Capacitor C (20–280 pF)</label>
+            <input type="range" id="gSlider" min="20" max="280" step="0.5" value="150">
+
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-top:8px">
+              <span>Signal Strength</span>
+              <span id="gSigPct">0%</span>
+            </div>
+            <div class="signal-meter"><div class="signal-fill" id="gSigFill"></div></div>
+
+            <div class="station-badges" id="gStations"></div>
+          </div>
+        </div>
+
+        <!-- Live mini-diagram -->
+        <div class="mini-circuit" aria-label="Live signal flow diagram">
+          <div class="mc-block active" id="mc-ant">📡 Antenna<br><small>RF waves</small></div>
+          <span class="mc-arrow">→</span>
+          <div class="mc-block" id="mc-tank">🌀 LC Tank<br><small>Resonance</small></div>
+          <span class="mc-arrow">→</span>
+          <div class="mc-block" id="mc-diode">🔺 Diode<br><small>Detector</small></div>
+          <span class="mc-arrow">→</span>
+          <div class="mc-block" id="mc-audio">🔊 Audio<br><small>Clear tone</small></div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>How the Real Radio Works</h3>
+        <p>When you drag the knob, you are doing exactly what turning our real <b>20–280 pF variable capacitor</b> does in Milestone 1.</p>
+        <p>Inside the tank circuit, the air-core coil (L) and capacitor (C) resonate at:</p>
+        <span class="formula">f₀ = 1 / (2π√(LC))</span>
+        <p style="margin-top:12px">When <code>f₀</code> matches a station's carrier frequency:</p>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:0.94rem">
+          <li>The <b>LC Tank</b> builds up a strong voltage peak.</li>
+          <li>The <b>Detector Diode</b> extracts the audio envelope.</li>
+          <li>Static drops away and the station plays clearly through the <b>LM386 Audio Stage</b>!</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 9) PDFs & DOCUMENTS -->
+<section id="references" class="msec">
+  <div class="wrap">
+    <span class="eyebrow">Files &amp; Reports</span>
+    <h2>PDFs &amp; Documents</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Open or download our project reference documents and lab measurement files below.</p>
+
+    <div class="ref-grid reveal">
+      <article class="card ref-card">
+        <div class="ref-top">
+          <div class="ref-ico">PDF</div>
+          <div>
+            <h3>Full Radio Flow &amp; Circuit Schematics (4 Pages)</h3>
+            <p style="font-size:0.9rem;color:var(--muted);margin:4px 0 6px">Complete visual flowcharts and circuit schematics for our radio:</p>
+            <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:var(--muted);line-height:1.55">
+              <li><b>Page 1:</b> M4 Signal Meter flow (<i>The Radio Learns to Show Its Strength</i>)</li>
+              <li><b>Page 2:</b> M4 Signal Meter full schematic (LM358 + LM339)</li>
+              <li><b>Page 3:</b> Whole Radio flow diagram (M1 → M2 → M3 → M4)</li>
+              <li><b>Page 4:</b> Whole Radio complete circuit schematic</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ref-actions">
+          <a class="btn sm" href="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf" target="_blank" rel="noopener">↗ Open PDF</a>
+          <a class="btn sm secondary" href="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf" download>↓ Download</a>
+          <button class="btn sm secondary" type="button" id="togglePdfPreview">👁 Preview</button>
+        </div>
+        <iframe id="pdfPreviewFrame" class="pdf-preview" hidden title="Full Radio Flow and Circuit Schematics PDF preview" data-src="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf"></iframe>
+      </article>
+
+      <article class="card ref-card">
+        <div class="ref-top">
+          <div class="ref-ico docx">DOCX</div>
+          <div>
+            <h3>M2 Experiment Values &amp; Qucs-S Report</h3>
+            <p style="font-size:0.9rem;color:var(--muted);margin:4px 0 0">Recorded Milestone 2 (M2) experimental data: Table 4 operating point, Table 5 RF gain, Table 6 detector response, oscilloscope notes, and Qucs-S simulation screenshots.</p>
+          </div>
+        </div>
+        <div class="ref-actions">
+          <a class="btn sm" href="assets/pdfs/M2 values.docx" target="_blank" rel="noopener">↗ Open File</a>
+          <a class="btn sm secondary" href="assets/pdfs/M2 values.docx" download>↓ Download</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11) SPECIAL THANKS -->
+<section id="thanks" class="msec tint">
+  <div class="wrap">
+    <span class="eyebrow">Gratitude</span>
+    <h2>Special Thanks</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <div class="grid reveal" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+      <article class="card thanks-card">
+        <span class="pill o">1 · Supervisor</span>
+        <h3 style="margin-top:8px">Dr. Asem</h3>
+        <p>We would like to express our sincere gratitude to <b>Dr. Asem</b> for his continuous guidance, patience, and insightful feedback throughout every milestone of the ELEG103 Medium-Wave Radio project. His encouragement and practical advice helped us overcome hardware challenges and turn theory into a real working radio, الحمد لله.</p>
+      </article>
+      <article class="card thanks-card alt-accent">
+        <span class="pill t">2 · TAs</span>
+        <h3 style="margin-top:8px">Eng. Sara &amp; Eng. Mikhail</h3>
+        <p>A big thank you to our TAs, <b>Eng. Sara</b> and <b>Eng. Mikhail</b>, for their hands-on lab support, troubleshooting tips, and constant readiness to help us verify our circuits, measurements, and soldering during every lab session.</p>
+      </article>
+      <article class="card thanks-card">
+        <span class="pill">3 · Fellow Students</span>
+        <h3 style="margin-top:8px">Thank You to Our Colleagues</h3>
+        <ul style="margin:10px 0 0;padding-left:20px;line-height:1.8">
+          <li><b>Menna Ashraf</b></li>
+          <li><b>Mazen Mohamed</b></li>
+          <li><b>Mohamed Sherif</b></li>
+          <li><b>Mostafa Hany</b> — special thanks for buying the components!</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 12) OUR TEAM -->
+<section id="team" class="msec">
+  <div class="wrap">
+    <span class="eyebrow">Credits</span>
+    <h2>Our Team</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Biomedical Engineering students at <b>Cairo University</b> collaborating on the ELEG103 Medium-Wave Radio project.</p>
+
+    <div class="team-grid reveal">
+      <article class="card member-card">
+        <div class="avatar">YT</div>
+        <h3>Youssef Taha</h3>
+        <a class="mail-link" href="mailto:[email 1]">[email 1]</a>
+      </article>
+      <article class="card member-card">
+        <div class="avatar">DH</div>
+        <h3>Dana Hamd</h3>
+        <a class="mail-link" href="mailto:[email 2]">[email 2]</a>
+      </article>
+      <article class="card member-card">
+        <div class="avatar">NA</div>
+        <h3>Nour Ahmed</h3>
+        <a class="mail-link" href="mailto:nour.morsy05@eng-st.cu.edu.eg">nour.morsy05@eng-st.cu.edu.eg</a>
+      </article>
+      <article class="card member-card">
+        <div class="avatar">SS</div>
+        <h3>Saja Sadek</h3>
+        <a class="mail-link" href="mailto:[email 4]">[email 4]</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <svg width="56" height="46" viewBox="0 0 240 200" aria-hidden="true"><use href="#radio"/></svg><br>
+  <b>ELEG103 Medium-Wave Radio (M1–M4)</b> — Cairo University · Biomedical Engineering · 2026
+  <div class="footer-team">Team: Youssef Taha · Dana Hamd · Nour Ahmed · Saja Sadek</div>
+  <div class="footer-team" style="margin-top:6px;opacity:0.85">© 2026 Youssef Taha, Dana Hamd, Nour Ahmed &amp; Saja Sadek. All rights reserved.</div>
+</footer>
+
+<!-- Image Lightbox -->
+<div id="box" class="box" role="dialog" aria-modal="true" aria-label="Enlarged photo viewer">
+  <button type="button" class="box-close" id="boxClose" aria-label="Close photo viewer">×</button>
+  <img id="boxImg" alt="">
+  <span class="box-cap" id="boxCap"></span>
+</div>
+
+<!-- Back to Top Button -->
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<!-- Welcome Radio Robot Greeting (bottom-right, appears on page open) -->
+<div id="robotGreeting" class="robot-greeting" role="status" aria-live="polite" hidden>
+  <button type="button" class="rg-close" id="rgClose" aria-label="Dismiss greeting">×</button>
+  <div class="rg-row">
+    <div class="rg-bot" aria-hidden="true">
+      <svg viewBox="0 0 240 200"><use href="#radio"/></svg>
+    </div>
+    <div class="rg-text">
+      <b dir="rtl" lang="ar">السلام عليكم ورحمة الله وبركاتة 👋</b>
+      <span>I am here if I can help you! Ask me anything about our radio.</span>
+      <button type="button" class="btn sm" id="rgAskBtn">Ask me now 💬</button>
+    </div>
+  </div>
+</div>
+
+<!-- Radio Assistant Chatbot (bottom-right) -->
+<button id="chatFab" type="button" aria-expanded="false" aria-controls="chatWin">
+  💬 Radio Assistant
+</button>
+
+<aside id="chatWin" role="dialog" aria-label="Radio Assistant chat">
+  <div class="chat-head">
+    <div>
+      <h3>Radio Assistant</h3>
+      <small id="chatModeLabel">Built-in KB (EN / عربي) · Optional API</small>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <button type="button" class="chat-close" id="chatSettingsBtn" aria-label="API settings" title="Optional AI API key">⚙️</button>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+    </div>
+  </div>
+  <div id="chatSettings" class="chat-settings" hidden>
+    <label for="geminiKeyInput">Optional Gemini API key (stored in your browser only):</label>
+    <div style="display:flex;gap:6px">
+      <input id="geminiKeyInput" type="password" placeholder="AIza…" autocomplete="off">
+      <button type="button" id="saveKeyBtn">Save</button>
+    </div>
+    <small>Leave blank to use the expanded offline electronics &amp; radio FAQ bot.</small>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <form class="chat-foot" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask about the coil, tuning, M2/M3…" autocomplete="off" aria-label="Type your question">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
