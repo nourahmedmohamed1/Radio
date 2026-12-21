@@ -640,7 +640,6 @@
   attachImgFallback("m2-dotboard-photo", "m2DotboardFallback");
   attachImgFallback("small-pot-photo", "smallPotFallback");
   attachImgFallback("big-pot-photo", "bigPotFallback");
-  attachImgFallback("small-func-gen-photo", "smallFuncGenFallback");
 
   const finalVid = $("final-radio-video"), finalVidFb = $("finalVideoFallback");
   if (finalVid && finalVidFb) {
