@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ELEG103 · Medium-Wave Radio (M1–M4)</title>
+  <title>Medium-Wave Radio</title>
   <meta name="description" content="Complete merged documentation, simulations, measurements, experiments, videos, and interactive radio game for the ELEG103 Medium-Wave Radio project (M1–M4).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,13 +53,14 @@
     <ul id="menu">
       <li><a href="#final-result">Final</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#components">Circuit</a></li>
       <li><a href="#work">Build</a></li>
-      <li><a href="#experiments">Experiments</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#components">Circuit</a></li>
+      <li><a href="#experiments">Experiments</a></li>
       <li><a href="#limitations">Limits</a></li>
       <li><a href="#game">Game</a></li>
       <li><a href="#references">PDFs</a></li>
+      <li><a href="#thanks">Special Thanks</a></li>
       <li><a href="#team">Team</a></li>
     </ul>
     <div class="nav-actions">
@@ -83,7 +84,8 @@
         <span class="chip">No ferrite core needed</span>
       </div>
       <div class="hero-cta">
-        <a class="btn" href="#about">Explore the project ↓</a>
+        <a class="btn" href="#final-result">Final Project</a>
+        <a class="btn secondary" href="#about">Explore the project ↓</a>
         <a class="btn secondary" href="#game">Play: Tune the Radio 🎛️</a>
       </div>
     </div>
@@ -108,44 +110,32 @@
     <span class="eyebrow">Final Showcase</span>
     <h2>Final Project Result</h2>
     <svg class="wave"><use href="#wv"/></svg>
-    <p class="lead">Reserved showcase slots for the final assembled radio enclosure photo and complete demo video.</p>
+    <p class="lead">Our finished medium-wave radio — photo and complete demonstration video.</p>
 
-    <div class="final-grid reveal">
-      <!--
-        HOW TO REPLACE THE FINAL PHOTO:
-        Save your photo as: assets/images/final-radio.jpg
-      -->
-      <div class="final-slot">
+    <div class="final-pair reveal">
+      <div class="final-frame">
         <div class="final-media-box">
-          <img id="final-radio-photo" src="assets/images/final-radio.jpg" alt="Final assembled radio photo" loading="lazy">
-          <div class="final-fallback" id="finalPhotoFallback">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
-            <strong>Final radio photo coming soon</strong>
-            <small>Drop your file at <code>assets/images/final-radio.jpg</code></small>
-          </div>
+          <img id="final-radio-photo" src="assets/images/radio-final.png" alt="Final assembled medium-wave radio" loading="lazy" data-lightbox data-cap="Final assembled medium-wave radio enclosure.">
         </div>
-        <div class="cap">
-          <h3>Final Radio Photo</h3>
-          <p>Will display the finished enclosed radio once added to <code>assets/images/final-radio.jpg</code>.</p>
+        <div class="final-frame-cap">
+          <span class="pill o">Final Photo</span>
+          <h3>Finished Radio Enclosure</h3>
         </div>
       </div>
 
-      <!--
-        HOW TO REPLACE THE FINAL VIDEO:
-        Save your video as: assets/videos/final-radio.mp4
-      -->
-      <div class="final-slot">
-        <div class="final-media-box">
-          <video id="final-radio-video" src="assets/videos/final-radio.mp4" controls preload="metadata"></video>
+      <div class="final-frame">
+        <div class="final-media-box final-video-wrap">
+          <video id="final-radio-video" src="assets/videos/radio-final.mp4" controls muted preload="metadata" playsinline></video>
+          <button type="button" class="sound-toggle" id="finalSoundBtn" aria-label="Unmute final radio video">🔇 Tap for sound</button>
           <div class="final-fallback" id="finalVideoFallback">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>
             <strong>Final demo video coming soon</strong>
-            <small>Drop your file at <code>assets/videos/final-radio.mp4</code></small>
+            <small>Drop your file at <code>assets/videos/radio-final.mp4</code></small>
           </div>
         </div>
-        <div class="cap">
-          <h3>Final Demo Video</h3>
-          <p>Will play the complete final radio demonstration once added to <code>assets/videos/final-radio.mp4</code>.</p>
+        <div class="final-frame-cap">
+          <span class="pill t">Final Demo</span>
+          <h3>Final Radio Demonstration</h3>
         </div>
       </div>
     </div>
@@ -212,7 +202,220 @@
   </div>
 </section>
 
-<!-- 3) COMPONENTS & CIRCUIT -->
+<!-- 3) BUILD PROCESS (IMAGES + CHECKLISTS) -->
+<section id="work" class="msec tint">
+  <div class="wrap">
+    <span class="eyebrow">Lab notebook</span>
+    <h2>Build Process</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">From our first ESP32 check and homemade coils to salvaging old radio coils, building the XR2206 function generator, and soldering the final M3 &amp; M4 boards. Click any photo to enlarge.</p><br>
+
+    <div class="tl" id="timeline"></div>
+
+    <h3 class="hs">Milestone 2 · Board 1′ Photos (Breadboard &amp; Dot Board)</h3>
+    <div class="board-showcase m2-showcase reveal">
+      <!--
+        HOW TO ADD YOUR M2 PHOTOS:
+        1) Save breadboard photo as: assets/images/m2-breadboard.jpg
+        2) Save dot board photo (without GND & voltage wires) as: assets/images/m2-dotboard.jpg
+      -->
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="m2-breadboard-photo" src="assets/images/milestone 2 -breadboard.jpeg" alt="Milestone 2 Board 1' on a breadboard with oscilloscope" loading="lazy" data-lightbox data-cap="Milestone 2 + Oscilloscope: Board 1' on the breadboard.">
+          <div class="final-fallback" id="m2BreadboardFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>M2 breadboard photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/milestone 2 -breadboard.jpeg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Milestone 2 + Oscilloscope</h3>
+          <p>Breadboard test with the <b>oscilloscope</b>.</p>
+        </div>
+      </div>
+
+      <div class="final-slot">
+        <div class="final-media-box">
+          <img id="m2-dotboard-photo" src="assets/images/milestone 2.jpeg" alt="M2 Board 1' on a dot board without ground wires and voltage wires" loading="lazy" data-lightbox data-cap="Milestone 2: Board 1' on a dot board — shown without ground wires and voltage wires while we were still completing it.">
+          <div class="final-fallback" id="m2DotboardFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>M2 dot board photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/milestone 2.jpeg</code></small>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>M2 · Board 1′ on Dot Board</h3>
+          <p>Shown <b>without ground wires and voltage wires</b> — captured while we were still completing the board.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hs">Component Choice: Potentiometer Comparison</h3>
+    <div class="pot-compare reveal">
+      <article class="pot-card pot-used">
+        <div class="pot-img-frame">
+          <img id="small-pot-photo" src="assets/images/small-pot.jpg" alt="Small trimmer potentiometer used for accurate tuning" loading="lazy" data-lightbox data-cap="Small trimmer potentiometer: more accurate adjustment, though it requires a screwdriver to turn.">
+          <div class="final-fallback" id="smallPotFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>Small trimmer photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/small-pot.jpg</code></small>
+          </div>
+        </div>
+        <div class="pot-body">
+          <div class="pot-head">
+            <h4>Small Trimmer Potentiometer (Used)</h4>
+          </div>
+          <p class="pot-desc">More accurate and compact than a large potentiometer. Small trade-off: it requires a <b>screwdriver</b> to adjust precisely.</p>
+        </div>
+      </article>
+
+      <article class="pot-card">
+        <div class="pot-img-frame">
+          <img id="big-pot-photo" src="assets/images/big-pot.jpg" alt="Large standard potentiometer for comparison" loading="lazy" data-lightbox data-cap="Standard large potentiometer: easier to turn by hand, but less compact and less fine-grained than the small trimmer we used.">
+          <div class="final-fallback" id="bigPotFallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            <strong>Large potentiometer photo coming soon</strong>
+            <small>Drop your file at <code>assets/images/big-pot.jpg</code></small>
+          </div>
+        </div>
+        <div class="pot-body">
+          <div class="pot-head">
+            <h4>Large Potentiometer (Comparison)</h4>
+          </div>
+          <p class="pot-desc">Easier to turn by hand without a tool, but takes more space and offers coarser adjustment compared to the small trimmer.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="hs">Soldered Milestone Boards (M3 &amp; M4)</h3>
+    <div class="board-showcase reveal">
+      <figure class="photo-card">
+        <img src="assets/images/milestone3.jpeg" alt="Soldered LM386 audio amplifier board on a 7 by 9 cm dot board" loading="lazy" data-lightbox data-cap="Milestone 3: Soldered LM386 audio amplifier board built on a 7×9 cm dot board with gain/volume potentiometer, decoupling capacitors, and 5-pin header.">
+        <figcaption>
+          <strong>M3 · LM386 Audio Amplifier Board</strong>
+          <span>Soldered on a 7×9 cm dot board with decoupling capacitors, trimmer, and output header.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/images/milestone4.jpeg" alt="Soldered LM358 and LM339 four-LED signal meter board on a 7 by 9 cm dot board" loading="lazy" data-lightbox data-cap="Milestone 4: Soldered LM358/LM339 signal meter board with 4 indicator LEDs (red, blue, green, yellow), resistor ladder, zero trimmer, and 5-pin header.">
+        <figcaption>
+          <strong>M4 · LM358 / LM339 Signal Meter Board</strong>
+          <span>Soldered 4-LED bar indicator with resistor ladder, zero trimmer, and header connections.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="hs">Radio Assembly &amp; Coil Placement</h3>
+    <div class="board-showcase reveal">
+      <figure class="photo-card">
+        <img src="assets/images/the coil make disturbent.jpeg" alt="Tuning coil placed inside the radio box near the boards, causing interference" loading="lazy" data-lightbox data-cap="Early assembly test: placing the coil inside the enclosure close to the other boards caused interference and noise, so we moved it outside on top.">
+        <figcaption>
+          <strong>Coil Inside the Box (Caused Interference)</strong>
+          <span>When we placed the coil down inside the box close to the boards, it caused noise and disturbance — so we moved it outside on top.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/images/before we close the radio.jpeg" alt="Internal radio assembly before closing the enclosure" loading="lazy" data-lightbox data-cap="Final internal layout before closing the radio box, with the boards and battery packs arranged neatly inside and the coil mounted outside on top.">
+        <figcaption>
+          <strong>Before Closing the Radio Enclosure</strong>
+          <span>Boards and battery packs positioned inside the box before closing it, with the coil relocated above the enclosure for cleaner reception.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <details class="milestone-extra reveal">
+      <summary>✅ Open M1–M4 Build Checklists &amp; Troubleshooting Log (saved in browser)</summary>
+      <h3 class="hs" style="margin-top:8px">M1 · Step-by-Step Progress <span class="tag" id="pc">0 / 8</span></h3>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="steps" id="stepList"></div>
+
+      <h3 class="hs">M2 · RF Amplifier Checklist</h3>
+      <div id="ck-m2"></div>
+      <h3 class="hs">M3 · Soldering &amp; Audio Checklist</h3>
+      <div id="ck-m3"></div>
+      <h3 class="hs">M4 · Signal Meter Checklist</h3>
+      <div id="ck-m4"></div>
+
+      <h3 class="hs">Challenges &amp; How We Solved Them</h3>
+      <div class="chg" id="ch-all"></div>
+    </details>
+  </div>
+</section>
+
+<!-- 4) RESULTS & MEASUREMENTS -->
+<section id="results" class="msec alt">
+  <div class="wrap">
+    <span class="eyebrow">Real hardware demos &amp; data</span>
+    <h2>Results &amp; Measurements</h2>
+    <svg class="wave"><use href="#wv"/></svg>
+    <p class="lead">Watch real AM radio reception captured on our hardware, and review our measured lab tables.</p>
+
+    <h3 class="hs" style="color:var(--alt-text)">Some of Our Effort — The Sound We Heard, الحمد لله 🎙️</h3>
+    <p class="lead" style="margin-top:-6px;margin-bottom:20px">After winding, testing, soldering, and tuning, these videos capture real AM stations we actually received on our hardware — proof of our effort, <b>الحمد لله</b>.</p>
+    <div class="vids reveal" id="vidGrid">
+      <article class="vid" id="vid-quran">
+        <div class="screen">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/videos/Holy Quran Radio.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <span class="vid-tag">Reception Demo 1</span>
+          <h3>Holy Quran Radio</h3>
+          <p>Clear live AM broadcast received on our built radio.</p>
+        </div>
+      </article>
+
+      <article class="vid" id="vid-adhan1">
+        <div class="screen">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/videos/Adhan Al-Ishaa.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <span class="vid-tag">Reception Demo 2</span>
+          <h3>Adhan Al-Ishaa (Take 1)</h3>
+          <p>Evening Adhan heard directly from our circuit.</p>
+        </div>
+      </article>
+
+      <article class="vid" id="vid-adhan2">
+        <div class="screen">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/videos/Adhan Al-Ishaa2.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <span class="vid-tag">Reception Demo 3</span>
+          <h3>Adhan Al-Ishaa (Take 2)</h3>
+          <p>Second live speaker recording of the Adhan.</p>
+        </div>
+      </article>
+
+      <article class="vid" id="vid-other">
+        <div class="screen">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/videos/another channel.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="cap">
+          <span class="vid-tag">Reception Demo 4</span>
+          <h3>Another AM Channel</h3>
+          <p>Second broadcast station captured across the band.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="hs" style="color:var(--alt-text);margin-top:46px">Lab Measurements &amp; Data Tables</h3>
+    <div id="tablesHost" style="color:var(--text)"></div>
+  </div>
+</section>
+
+<!-- 5) COMPONENTS & CIRCUIT -->
 <section id="components" class="msec">
   <div class="wrap">
     <span class="eyebrow">Parts bin &amp; theory</span>
@@ -407,130 +610,7 @@
   </div>
 </section>
 
-<!-- 4) BUILD PROCESS (IMAGES + CHECKLISTS) -->
-<section id="work" class="msec tint">
-  <div class="wrap">
-    <span class="eyebrow">Lab notebook</span>
-    <h2>Build Process</h2>
-    <svg class="wave"><use href="#wv"/></svg>
-    <p class="lead">From our first ESP32 check and homemade coils to salvaging old radio coils, building the XR2206 function generator, and soldering the final M3 &amp; M4 boards. Click any photo to enlarge.</p><br>
-
-    <div class="tl" id="timeline"></div>
-
-    <h3 class="hs">Milestone 2 · Board 1′ Photos (Breadboard &amp; Dot Board)</h3>
-    <div class="board-showcase reveal">
-      <!--
-        HOW TO ADD YOUR M2 PHOTOS:
-        1) Save breadboard photo as: assets/images/m2-breadboard.jpg
-        2) Save dot board photo (without GND & voltage wires) as: assets/images/m2-dotboard.jpg
-      -->
-      <div class="final-slot">
-        <div class="final-media-box">
-          <img id="m2-breadboard-photo" src="assets/images/m2-breadboard.jpg" alt="M2 Board 1' built on a breadboard" loading="lazy" data-lightbox data-cap="Milestone 2: Board 1' RF amplifier assembled on the breadboard.">
-          <div class="final-fallback" id="m2BreadboardFallback">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
-            <strong>M2 breadboard photo coming soon</strong>
-            <small>Drop your file at <code>assets/images/m2-breadboard.jpg</code></small>
-          </div>
-        </div>
-        <div class="cap">
-          <h3>M2 · Board 1′ on Breadboard</h3>
-          <p>First assembly of the two-stage 2N3904 RF amplifier and detector on the breadboard.</p>
-        </div>
-      </div>
-
-      <div class="final-slot">
-        <div class="final-media-box">
-          <img id="m2-dotboard-photo" src="assets/images/m2-dotboard.jpg" alt="M2 Board 1' on a dot board without GND and voltage wires" loading="lazy" data-lightbox data-cap="Milestone 2: Board 1' placed on a dot board (without the GND and voltage wires).">
-          <div class="final-fallback" id="m2DotboardFallback">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
-            <strong>M2 dot board photo coming soon</strong>
-            <small>Drop your file at <code>assets/images/m2-dotboard.jpg</code></small>
-          </div>
-        </div>
-        <div class="cap">
-          <h3>M2 · Board 1′ on Dot Board</h3>
-          <p>Dot board version shown before adding the GND and voltage supply wires.</p>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="hs">Component Choice: Small Trimmer Potentiometer &amp; Portable Function Generator</h3>
-    <div class="board-showcase reveal">
-      <!--
-        HOW TO ADD YOUR POTENTIOMETER PHOTOS:
-        1) Save small trimmer photo as: assets/images/small-pot.jpg
-        2) Save large potentiometer photo (for comparison) as: assets/images/big-pot.jpg
-      -->
-      <div class="final-slot">
-        <div class="final-media-box">
-          <img id="small-pot-photo" src="assets/images/small-pot.jpg" alt="Small trimmer potentiometer used for accurate tuning" loading="lazy" data-lightbox data-cap="Small trimmer potentiometer: more accurate adjustment, though it requires a screwdriver to turn.">
-          <div class="final-fallback" id="smallPotFallback">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
-            <strong>Small trimmer photo coming soon</strong>
-            <small>Drop your file at <code>assets/images/small-pot.jpg</code></small>
-          </div>
-        </div>
-        <div class="cap">
-          <h3>Small Trimmer Potentiometer (Used)</h3>
-          <p>More accurate and compact than a large potentiometer. Small trade-off: it requires a <b>screwdriver</b> to adjust precisely.</p>
-        </div>
-      </div>
-
-      <div class="final-slot">
-        <div class="final-media-box">
-          <img id="big-pot-photo" src="assets/images/big-pot.jpg" alt="Large standard potentiometer for comparison" loading="lazy" data-lightbox data-cap="Standard large potentiometer: easier to turn by hand, but less compact and less fine-grained than the small trimmer we used.">
-          <div class="final-fallback" id="bigPotFallback">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
-            <strong>Large potentiometer photo coming soon</strong>
-            <small>Drop your file at <code>assets/images/big-pot.jpg</code></small>
-          </div>
-        </div>
-        <div class="cap">
-          <h3>Large Potentiometer (Comparison)</h3>
-          <p>Easier to turn by hand without a tool, but takes more space and offers coarser adjustment compared to the small trimmer.</p>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="hs">Soldered Milestone Boards (M3 &amp; M4)</h3>
-    <div class="board-showcase reveal">
-      <figure class="photo-card">
-        <img src="assets/images/milestone3.jpeg" alt="Soldered LM386 audio amplifier board on a 7 by 9 cm dot board" loading="lazy" data-lightbox data-cap="Milestone 3: Soldered LM386 audio amplifier board built on a 7×9 cm dot board with gain/volume potentiometer, decoupling capacitors, and 5-pin header.">
-        <figcaption>
-          <strong>M3 · LM386 Audio Amplifier Board</strong>
-          <span>Soldered on a 7×9 cm dot board with decoupling capacitors, trimmer, and output header.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="assets/images/milestone4.jpeg" alt="Soldered LM358 and LM339 four-LED signal meter board on a 7 by 9 cm dot board" loading="lazy" data-lightbox data-cap="Milestone 4: Soldered LM358/LM339 signal meter board with 4 indicator LEDs (red, blue, green, yellow), resistor ladder, zero trimmer, and 5-pin header.">
-        <figcaption>
-          <strong>M4 · LM358 / LM339 Signal Meter Board</strong>
-          <span>Soldered 4-LED bar indicator with resistor ladder, zero trimmer, and header connections.</span>
-        </figcaption>
-      </figure>
-    </div>
-
-    <details class="milestone-extra reveal">
-      <summary>✅ Open M1–M4 Build Checklists &amp; Troubleshooting Log (saved in browser)</summary>
-      <h3 class="hs" style="margin-top:8px">M1 · Step-by-Step Progress <span class="tag" id="pc">0 / 8</span></h3>
-      <div class="prog"><i id="bar"></i></div>
-      <div class="steps" id="stepList"></div>
-
-      <h3 class="hs">M2 · RF Amplifier Checklist</h3>
-      <div id="ck-m2"></div>
-      <h3 class="hs">M3 · Soldering &amp; Audio Checklist</h3>
-      <div id="ck-m3"></div>
-      <h3 class="hs">M4 · Signal Meter Checklist</h3>
-      <div id="ck-m4"></div>
-
-      <h3 class="hs">Challenges &amp; How We Solved Them</h3>
-      <div class="chg" id="ch-all"></div>
-    </details>
-  </div>
-</section>
-
-<!-- 5) EXPERIMENTS: TESTING WITHOUT ANTENNA (ESP) -->
+<!-- 6) EXPERIMENTS: TESTING WITHOUT ANTENNA (ESP) -->
 <section id="experiments" class="msec">
   <div class="wrap">
     <span class="eyebrow">Extra experiments</span>
@@ -559,75 +639,6 @@
     <div class="note reveal">
       <b>Related media:</b> See the ESP32 board-check photos in <a class="inline-link" href="#work">Build Process → Stage 01</a> (<code>esp_1.jpeg</code> – <code>esp_4.jpeg</code>) and the live reception demos in <a class="inline-link" href="#results">Results &amp; Video Demos</a> below.
     </div>
-  </div>
-</section>
-
-<!-- 6) RESULTS & MEASUREMENTS -->
-<section id="results" class="msec alt">
-  <div class="wrap">
-    <span class="eyebrow">Real hardware demos &amp; data</span>
-    <h2>Results &amp; Measurements</h2>
-    <svg class="wave"><use href="#wv"/></svg>
-    <p class="lead">Watch real AM radio reception captured on our hardware, and review our measured lab tables.</p>
-
-    <h3 class="hs" style="color:var(--alt-text)">Some of Our Effort — The Sound We Heard, الحمد لله 🎙️</h3>
-    <p class="lead" style="margin-top:-6px;margin-bottom:20px">After winding, testing, soldering, and tuning, these videos capture real AM stations we actually received on our hardware — proof of our effort, <b>الحمد لله</b>.</p>
-    <div class="vids reveal" id="vidGrid">
-      <article class="vid" id="vid-quran">
-        <div class="screen">
-          <video controls preload="metadata">
-            <source src="assets/videos/Holy Quran Radio.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
-        <div class="cap">
-          <h3>Holy Quran Radio — Live Sound!</h3>
-          <p>Some of our effort paying off: hearing Holy Quran Radio clearly on our radio, الحمد لله.</p>
-        </div>
-      </article>
-
-      <article class="vid" id="vid-adhan1">
-        <div class="screen">
-          <video controls preload="metadata">
-            <source src="assets/videos/Adhan Al-Ishaa.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
-        <div class="cap">
-          <h3>Adhan Al-Ishaa (Take 1)</h3>
-          <p>Hearing the evening Adhan through our own built circuit — الحمد لله for this result.</p>
-        </div>
-      </article>
-
-      <article class="vid" id="vid-adhan2">
-        <div class="screen">
-          <video controls preload="metadata">
-            <source src="assets/videos/Adhan Al-Ishaa2.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
-        <div class="cap">
-          <h3>Adhan Al-Ishaa (Take 2)</h3>
-          <p>Second recording capturing the real sound we heard from our speaker output.</p>
-        </div>
-      </article>
-
-      <article class="vid" id="vid-other">
-        <div class="screen">
-          <video controls preload="metadata">
-            <source src="assets/videos/another channel.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
-        <div class="cap">
-          <h3>Another AM Channel Received</h3>
-          <p>Tuning across the band to hear a second real broadcast — part of our effort, الحمد لله.</p>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="hs" style="color:var(--alt-text);margin-top:46px">Lab Measurements &amp; Data Tables</h3>
-    <div id="tablesHost" style="color:var(--text)"></div>
   </div>
 </section>
 
@@ -682,6 +693,11 @@
         <p>We also tried a custom PCB version of the circuit, but its layout and routing still need tuning and refinement. Once optimized, it will save significant space and make the radio much smaller and neater than the current hand-wired dot-board build.</p>
         <div class="limit-thumb" data-lightbox data-cap="Custom green PCB prototype attempt for Board 1' (RF amplifier &amp; detector). Layout optimization is planned as future work.">
           <img src="assets/images/trying to make pcb.jpeg" alt="Custom green PCB prototype attempt for the radio circuit" loading="lazy">
+        </div>
+        <p style="font-size:0.86rem;color:var(--muted);margin:8px 0 6px">The two PCB design/job PDFs for <b>Milestone 2 &amp; Milestone 3</b> that we planned to fabricate and work with:</p>
+        <div class="ref-actions" style="padding-top:0;margin-top:0">
+          <button class="btn sm secondary" type="button" data-open-pdf="assets/pdfs/Job1.PDF" data-download="assets/pdfs/Job1.PDF" data-title="PCB Layout — Job 1 (Milestone 2 &amp; 3)">↗ Job1.PDF</button>
+          <button class="btn sm secondary" type="button" data-open-pdf="assets/pdfs/Job2.PDF" data-download="assets/pdfs/Job2.PDF" data-title="PCB Layout — Job 2 (Milestone 2 &amp; 3)">↗ Job2.PDF</button>
         </div>
       </article>
     </div>
@@ -787,7 +803,7 @@
           </div>
         </div>
         <div class="ref-actions">
-          <a class="btn sm" href="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf" target="_blank" rel="noopener">↗ Open PDF</a>
+          <button class="btn sm" type="button" id="openPdfModalBtn" data-open-pdf="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf" data-download="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf" data-title="Full Radio Flow &amp; Circuit Schematics (4 Pages)">↗ Open PDF</button>
           <a class="btn sm secondary" href="assets/pdfs/The Radio Learns to Show Its Strength Signal Meter Flow (1).pdf" download>↓ Download</a>
           <button class="btn sm secondary" type="button" id="togglePdfPreview">👁 Preview</button>
         </div>
@@ -803,7 +819,7 @@
           </div>
         </div>
         <div class="ref-actions">
-          <a class="btn sm" href="assets/pdfs/M2 values.docx" target="_blank" rel="noopener">↗ Open File</a>
+          <button class="btn sm" type="button" data-open-pdf="assets/pdfs/M2 values.pdf" data-download="assets/pdfs/M2 values.docx" data-title="M2 Experiment Values &amp; Qucs-S Report">↗ Open File</button>
           <a class="btn sm secondary" href="assets/pdfs/M2 values.docx" download>↓ Download</a>
         </div>
       </article>
@@ -854,22 +870,22 @@
       <article class="card member-card">
         <div class="avatar">YT</div>
         <h3>Youssef Taha</h3>
-        <a class="mail-link" href="mailto:[email 1]">[email 1]</a>
+        <a class="btn sm secondary email-btn" href="mailto:Youssefelroby2206@gmail.com">✉️ Email</a>
       </article>
       <article class="card member-card">
         <div class="avatar">DH</div>
         <h3>Dana Hamad</h3>
-        <a class="mail-link" href="mailto:[email 2]">[email 2]</a>
+        <a class="btn sm secondary email-btn" href="mailto:danahamad328@gmail.com">✉️ Email</a>
       </article>
       <article class="card member-card">
         <div class="avatar">NA</div>
         <h3>Nour Ahmed</h3>
-        <a class="btn sm secondary" href="mailto:nour.morsy05@eng-st.cu.edu.eg">✉️ Email</a>
+        <a class="btn sm secondary email-btn" href="mailto:nouranwar29995@gmail.com">✉️ Email</a>
       </article>
       <article class="card member-card">
         <div class="avatar">SS</div>
         <h3>Saja Sadek</h3>
-        <a class="mail-link" href="mailto:[email 4]">[email 4]</a>
+        <a class="btn sm secondary email-btn" href="mailto:sagasadek164@gmail.com">✉️ Email</a>
       </article>
     </div>
   </div>
@@ -889,6 +905,20 @@
   <button type="button" class="box-close" id="boxClose" aria-label="Close photo viewer">×</button>
   <img id="boxImg" alt="">
   <span class="box-cap" id="boxCap"></span>
+</div>
+
+<!-- PDF Popup Viewer -->
+<div id="pdfModal" class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" hidden>
+  <div class="pdf-modal-card">
+    <div class="pdf-modal-head">
+      <h3 id="pdfModalTitle">Document Preview</h3>
+      <div class="pdf-modal-actions">
+        <a id="pdfModalDownload" class="btn sm secondary" href="#" download>↓ Download</a>
+        <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="Close PDF preview">×</button>
+      </div>
+    </div>
+    <iframe id="pdfModalFrame" title="PDF document preview"></iframe>
+  </div>
 </div>
 
 <!-- Back to Top Button -->

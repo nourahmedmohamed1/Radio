@@ -152,7 +152,8 @@
         ["assets/images/XR2206_1.jpeg", "XR2206 generator components & PCB"],
         ["assets/images/XR2206_2.jpeg", "Assembling the XR2206 module"],
         ["assets/images/XR2206_3.jpeg", "Testing XR2206 waveform output"],
-        ["assets/images/XR2206_4.jpeg", "XR2206 generator connected for bench testing"]
+        ["assets/images/XR2206_4.jpeg", "XR2206 generator connected for bench testing"],
+        ["assets/images/small-func-gen.jpeg", "Compact XR2206 function generator in acrylic case"]
       ]
     }
   ];
@@ -635,13 +636,34 @@
     img.addEventListener("error", showFb);
     if (img.complete && img.naturalWidth === 0) showFb();
   }
-  attachImgFallback("final-radio-photo", "finalPhotoFallback");
   attachImgFallback("m2-breadboard-photo", "m2BreadboardFallback");
   attachImgFallback("m2-dotboard-photo", "m2DotboardFallback");
   attachImgFallback("small-pot-photo", "smallPotFallback");
   attachImgFallback("big-pot-photo", "bigPotFallback");
 
-  const finalVid = $("final-radio-video"), finalVidFb = $("finalVideoFallback");
+  const finalVid = $("final-radio-video"), finalVidFb = $("finalVideoFallback"), finalSoundBtn = $("finalSoundBtn");
+  if (finalVid) {
+    finalVid.muted = true;
+    const syncSoundBtn = () => {
+      if (!finalSoundBtn) return;
+      finalSoundBtn.hidden = !finalVid.muted;
+    };
+    const enableSoundAndPlay = () => {
+      finalVid.muted = false;
+      if (finalVid.paused) finalVid.play().catch(() => {});
+      syncSoundBtn();
+    };
+    finalSoundBtn?.addEventListener("click", e => {
+      e.stopPropagation();
+      if (finalVid.muted) enableSoundAndPlay();
+      else { finalVid.muted = true; syncSoundBtn(); }
+    });
+    finalVid.addEventListener("click", () => {
+      if (finalVid.muted) { finalVid.muted = false; syncSoundBtn(); }
+    });
+    finalVid.addEventListener("volumechange", syncSoundBtn);
+    syncSoundBtn();
+  }
   if (finalVid && finalVidFb) {
     const showVidFb = () => { finalVid.style.display = "none"; finalVidFb.classList.add("show"); };
     finalVid.addEventListener("error", showVidFb);
@@ -660,11 +682,38 @@
     if (willOpen) {
       if (!pdfFrame.src) pdfFrame.src = pdfFrame.dataset.src;
       pdfFrame.removeAttribute("hidden");
-      togglePdfBtn.textContent = "🙈 Hide Preview";
+      togglePdfBtn.textContent = "✕ Hide Preview";
     } else {
       pdfFrame.setAttribute("hidden", "");
       togglePdfBtn.textContent = "👁 Preview";
     }
+  });
+
+  const pdfModal = $("pdfModal"), pdfModalFrame = $("pdfModalFrame");
+  const pdfModalTitle = $("pdfModalTitle"), pdfModalDownload = $("pdfModalDownload"), pdfModalClose = $("pdfModalClose");
+  function openPdfModal(src, title, downloadHref) {
+    if (!pdfModal || !pdfModalFrame) return;
+    if (pdfModalTitle) pdfModalTitle.textContent = title || "Document Preview";
+    if (pdfModalDownload) pdfModalDownload.href = downloadHref || src;
+    pdfModalFrame.src = src;
+    pdfModal.hidden = false;
+    pdfModalClose?.focus();
+  }
+  function closePdfModal() {
+    if (!pdfModal) return;
+    pdfModal.hidden = true;
+    if (pdfModalFrame) pdfModalFrame.src = "";
+  }
+  document.querySelectorAll("[data-open-pdf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const src = btn.dataset.openPdf;
+      if (src) openPdfModal(src, btn.dataset.title, btn.dataset.download);
+    });
+  });
+  pdfModalClose?.addEventListener("click", closePdfModal);
+  pdfModal?.addEventListener("click", e => { if (e.target === pdfModal) closePdfModal(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && pdfModal && !pdfModal.hidden) closePdfModal();
   });
 
   /* ------------------------------------------------------------------------
